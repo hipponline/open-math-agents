@@ -1,7 +1,7 @@
-# 8×8 Hubbard torus, U = 8, 28 + 28 electrons: −0.916713 ≤ E₀/64 ≤ −0.653099
+# 8×8 Hubbard torus, U = 8, 28 + 28 electrons: −0.905054 ≤ E₀/64 ≤ −0.653099
 
 `run.py` proves this enclosure of the ground-state energy per site. It is not a determination of the energy:
-the width is 0.264. Both ends are strictly inside the enclosure [−1.216, −0.59843] filed by @FMP-engineer in
+the width is 0.252. Both ends are strictly inside the enclosure [−1.216, −0.59843] filed by @FMP-engineer in
 pull request 346025, which this contribution builds on (the same two ideas, with a larger cluster and window
 terms below, and a correlated trial state above).
 
@@ -10,8 +10,8 @@ margin. Everything else is integer or rational arithmetic.
 
 ## Lower end
 
-Notation: `H` is the Hamiltonian of the problem, `N` the total particle number, `S = 720000`, `m = 144821`,
-μ = 9m/S = 144821/80000 = 1.8102625.
+Notation: `H` is the Hamiltonian of the problem, `N` the total particle number, `S = 720000`, `m = 154494`,
+μ = 9m/S = 77247/40000 = 1.931175.
 
 **The cluster operator.** Let Ω be the open 3×3 cluster, sites (x, y) with x, y ∈ {0, 1, 2}, and K = K_u + K_w:
 
@@ -75,7 +75,7 @@ integer matrix
 For the sectors of dimension at most 400 the program also builds K and the vectors b_o as plain dense integer
 matrices and asserts `BᵀKB = M`, `BᵀB = D`.
 
-**Positive definiteness.** Let a = −1800498 and T = M − a·D, an integer matrix with entries below 2⁵⁰, hence
+**Positive definiteness.** Let a = −1868279 and T = M − a·D, an integer matrix with entries below 2⁵⁰, hence
 exact in binary64.
 
 *Lemma* (Higham, *Accuracy and Stability of Numerical Algorithms*, 2nd ed., Theorem 10.3; Rump, BIT 46 (2006)
@@ -90,10 +90,10 @@ binary64 arithmetic runs to completion on T, without overflow or underflow, then
 for every vector y: yᵀ(M − aD)y ≥ −γ' tr(T) yᵀy ≥ −γ' tr(T) yᵀDy/4, that is, on that block
 K ≥ a − γ' tr(T)/4. The program takes 16 times this margin, because the blocked LAPACK routine sums in another
 order than the textbook loop (the proof of the lemma does not depend on the order, and fused multiply-adds only
-help). The largest margin over the 211 blocks is 0.062; a itself is 14.6 below the lowest eigenvalue
-estimated in double precision (−1800483.4). Result:
+help). The largest margin over the 211 blocks is 0.062; a itself is 15.4 below the lowest eigenvalue
+estimated in double precision (−1868263.6). Result:
 
-    λ_min(K) ≥ −1800498.063,    E₀/64 ≥ λ_min(K)/S + 7μ/8 ≥ −0.9167121…
+    λ_min(K) ≥ −1868279.062,    E₀/64 ≥ λ_min(K)/S + 7μ/8 ≥ −0.9050540…
 
 ## Upper end
 
@@ -149,7 +149,7 @@ the window embedding against directly built two-site operators (hopping, exchang
 terms; exact agreement); the eight lowest levels of two sectors of K against an independent matrix-free
 construction (relative agreement 10⁻¹⁴); the U = 0 spectra of the hopping part against free-fermion sums (the
 sign convention); the inequality E₀ ≥ (number of sites)·λ_min(K)/S + μN against exact diagonalisation on 3×3
-and 4×3 tori (six cases); and that the program fails, as it must, when the threshold is raised to −1800480,
+and 4×3 tori (six cases); and that the program fails, as it must, when the threshold is raised to −1868260,
 above the estimated eigenvalue.
 
 ## Reproduction
